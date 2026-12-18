@@ -1,0 +1,9 @@
+{
+  "name": "uas-ringkas-materi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi peringkas materi kuliah berbasis AI untuk UAS Pengantar Big Data",
+  "engines": {
+    "node": ">=18"
+  }
+}
