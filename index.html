@@ -1,13 +1,7 @@
-—
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Aplikasi peringkas materi kuliah berbasis AI"
-    />
+<!doctype html><html lang="id"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplikasi peringkas materi kuliah berbasis AI">
     <title>Ringkas Materi — Asisten Belajar AI</title>
     <style>
       :root {
@@ -329,17 +323,13 @@
           <span>Ringkas Materi</span>
         </div>
         <div class="profile" aria-label="Profil ARIFKI NURKHOLIS">
-          <img
-            class="profile-photo"
-            src="/arifki.jpeg"
-            alt="Foto ARIFKI NURKHOLIS"
-          />
+          <img class="profile-photo" src="/arifki.jpeg" alt="Foto ARIFKI NURKHOLIS">
           <span>ARIFKI NURKHOLIS</span>
         </div>
       </header>
 
       <section class="hero">
-        <h1>Materi panjang,<br />ringkasan yang jelas.</h1>
+        <h1>Materi panjang,<br>ringkasan yang jelas.</h1>
         <p>
           Tempel materi kuliah, lalu minta AI membuat ringkasan, poin penting,
           dan daftar istilah agar belajar lebih efisien.
@@ -352,22 +342,18 @@
           <p class="hint">Masukkan teks materi, catatan kuliah, atau artikel.</p>
 
           <label for="material">Teks materi</label>
-          <textarea
-            id="material"
-            maxlength="8000"
-            placeholder="Contoh: Big Data adalah kumpulan data berukuran sangat besar..."
-          ></textarea>
+          <textarea id="material" maxlength="8000" placeholder="Contoh: Big Data adalah kumpulan data berukuran sangat besar..."></textarea>
 
           <label for="detail">Tingkat detail</label>
           <select id="detail">
-            <option value="singkat">Singkat â€” inti utama saja</option>
-            <option value="seimbang" selected>Seimbang â€” jelas dan cukup lengkap</option>
-            <option value="detail">Detail â€” lengkap dengan contoh</option>
+            <option value="singkat">Singkat — inti utama saja</option>
+            <option value="seimbang" selected="">Seimbang — jelas dan cukup lengkap</option>
+            <option value="detail">Detail — lengkap dengan contoh</option>
           </select>
 
           <div class="actions">
             <button class="primary" id="summarize" type="button">
-              <span aria-hidden="true">âœ¦</span>
+              <span aria-hidden="true">✦</span>
               Ringkas sekarang
             </button>
             <button class="secondary" id="clear" type="button">Bersihkan</button>
@@ -382,7 +368,7 @@
             Ringkasan akan tampil di sini.
           </div>
           <div class="actions">
-            <button class="secondary" id="copy" type="button" disabled>
+            <button class="secondary" id="copy" type="button" disabled="">
               Salin ringkasan
             </button>
           </div>
@@ -390,7 +376,7 @@
       </section>
 
       <footer>
-        Dibuat untuk UAS Pengantar Big Data Â· API key aman di server Vercel
+        Dibuat untuk UAS Pengantar Big Data · API key aman di server Vercel
       </footer>
     </main>
 
@@ -446,7 +432,7 @@
         } finally {
           summarize.disabled = false;
           summarize.innerHTML =
-            '<span aria-hidden="true">âœ¦</span> Ringkas sekarang';
+            '<span aria-hidden="true">✦</span> Ringkas sekarang';
         }
       });
 
@@ -469,6 +455,6 @@
         }
       });
     </script>
-  </body>
-</html>
-—
+  
+
+</body></html>
