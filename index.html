@@ -3,64 +3,396 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Aplikasi peringkas materi kuliah berbasis AI" />
-    <title>Ringkas Materi — Asisten Belajar AI</title>
+    <meta
+      name="description"
+      content="Aplikasi peringkas materi kuliah berbasis AI"
+    />
+    <title>Ringkas Materi â€” Asisten Belajar AI</title>
     <style>
-      :root { color-scheme: light; --ink:#172033; --muted:#667085; --brand:#5b4cf0; --brand-dark:#4538d1; --surface:rgba(255,255,255,.9); --line:#e5e7eb; --success:#087c57; --danger:#b42318; }
-      * { box-sizing:border-box; }
-      body { margin:0; min-height:100vh; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:radial-gradient(circle at 10% 10%,#ddd9ff 0,transparent 32rem),radial-gradient(circle at 90% 70%,#c9f5e5 0,transparent 28rem),#f7f8fc; }
-      button, textarea, select { font:inherit; }
-      .page { width:min(1120px,calc(100% - 32px)); margin:0 auto; padding:38px 0 54px; }
-      header { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:32px; }
-      .brand { display:flex; align-items:center; gap:12px; font-weight:750; letter-spacing:-.02em; }
-      .brand-mark { display:grid; place-items:center; width:42px; height:42px; color:white; border-radius:13px; background:linear-gradient(135deg,var(--brand),#a553e8); box-shadow:0 8px 24px rgba(91,76,240,.28); }
-      .badge { padding:8px 12px; color:#3d328d; border:1px solid #d7d2ff; border-radius:999px; background:#eeecff; font-size:.82rem; font-weight:650; }
-      .hero { max-width:760px; margin:34px 0 28px; }
-      h1 { margin:0; max-width:760px; font-size:clamp(2.3rem,6vw,4.8rem); line-height:.98; letter-spacing:-.055em; }
-      .hero p { max-width:680px; margin:20px 0 0; color:var(--muted); font-size:clamp(1rem,2vw,1.15rem); line-height:1.7; }
-      .workspace { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; }
-      .card { min-width:0; padding:24px; border:1px solid rgba(229,231,235,.85); border-radius:22px; background:var(--surface); box-shadow:0 18px 60px rgba(33,37,58,.09); backdrop-filter:blur(16px); }
-      .card h2 { margin:0 0 6px; font-size:1.15rem; }
-      .hint { margin:0 0 18px; color:var(--muted); font-size:.88rem; }
-      label { display:block; margin:16px 0 8px; font-size:.88rem; font-weight:720; }
-      textarea, select { width:100%; border:1px solid var(--line); border-radius:14px; background:white; color:var(--ink); outline:none; transition:border-color 150ms ease,box-shadow 150ms ease; }
-      textarea { min-height:268px; padding:15px; resize:vertical; line-height:1.55; }
-      textarea:focus, select:focus { border-color:#9188ff; box-shadow:0 0 0 4px rgba(91,76,240,.12); }
-      select { padding:12px 14px; }
-      .actions { display:flex; align-items:center; gap:12px; margin-top:18px; }
-      .primary { display:inline-flex; justify-content:center; align-items:center; gap:8px; min-height:46px; padding:0 18px; color:white; border:0; border-radius:13px; background:linear-gradient(135deg,var(--brand),#7968f5); box-shadow:0 8px 20px rgba(91,76,240,.24); cursor:pointer; font-weight:720; }
-      .primary:hover { background:linear-gradient(135deg,var(--brand-dark),#6a59e5); }
-      .primary:disabled { cursor:wait; opacity:.7; }
-      .secondary { min-height:42px; padding:0 14px; color:var(--ink); border:1px solid var(--line); border-radius:12px; background:white; cursor:pointer; font-weight:650; }
-      #status { min-height:22px; margin:14px 0 0; color:var(--muted); font-size:.86rem; }
-      #status.error { color:var(--danger); }
-      #status.success { color:var(--success); }
-      .output { min-height:352px; padding:18px; border:1px solid var(--line); border-radius:14px; background:#fbfbfd; line-height:1.65; white-space:pre-wrap; }
-      .output.placeholder { display:grid; place-items:center; color:#98a2b3; text-align:center; }
-      footer { margin-top:26px; color:var(--muted); font-size:.82rem; text-align:center; }
-      @media (max-width:760px) { .page{width:min(100% - 24px,1120px);padding-top:24px}.badge{display:none}.hero{margin-top:26px}.workspace{grid-template-columns:1fr}.card{padding:20px}textarea{min-height:230px} }
+      :root {
+        color-scheme: light;
+        --ink: #172033;
+        --muted: #667085;
+        --brand: #5b4cf0;
+        --brand-dark: #4538d1;
+        --surface: rgba(255, 255, 255, 0.9);
+        --line: #e5e7eb;
+        --success: #087c57;
+        --danger: #b42318;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 10% 10%, #ddd9ff 0, transparent 32rem),
+          radial-gradient(circle at 90% 70%, #c9f5e5 0, transparent 28rem),
+          #f7f8fc;
+      }
+
+      button,
+      textarea,
+      select {
+        font: inherit;
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 38px 0 54px;
+      }
+
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 32px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 750;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        color: white;
+        border-radius: 13px;
+        background: linear-gradient(135deg, var(--brand), #a553e8);
+        box-shadow: 0 8px 24px rgba(91, 76, 240, 0.28);
+      }
+
+      .badge {
+        padding: 8px 12px;
+        color: #3d328d;
+        border: 1px solid #d7d2ff;
+        border-radius: 999px;
+        background: #eeecff;
+        font-size: 0.82rem;
+        font-weight: 650;
+      }
+
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 12px 6px 6px;
+        border: 1px solid #d7d2ff;
+        border-radius: 999px;
+        background: #eeecff;
+        color: #3d328d;
+        font-size: 0.82rem;
+        font-weight: 650;
+      }
+
+      .profile-photo {
+        width: 34px;
+        height: 34px;
+        object-fit: cover;
+        object-position: center 30%;
+        border: 2px solid white;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px rgba(61, 50, 141, 0.22);
+      }
+
+      .hero {
+        max-width: 760px;
+        margin: 34px 0 28px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 760px;
+        font-size: clamp(2.3rem, 6vw, 4.8rem);
+        line-height: 0.98;
+        letter-spacing: -0.055em;
+      }
+
+      .hero p {
+        max-width: 680px;
+        margin: 20px 0 0;
+        color: var(--muted);
+        font-size: clamp(1rem, 2vw, 1.15rem);
+        line-height: 1.7;
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 18px;
+      }
+
+      .card {
+        min-width: 0;
+        padding: 24px;
+        border: 1px solid rgba(229, 231, 235, 0.85);
+        border-radius: 22px;
+        background: var(--surface);
+        box-shadow: 0 18px 60px rgba(33, 37, 58, 0.09);
+        backdrop-filter: blur(16px);
+      }
+
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 1.15rem;
+      }
+
+      .hint {
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+
+      label {
+        display: block;
+        margin: 16px 0 8px;
+        font-size: 0.88rem;
+        font-weight: 720;
+      }
+
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: white;
+        color: var(--ink);
+        outline: none;
+        transition:
+          border-color 150ms ease,
+          box-shadow 150ms ease;
+      }
+
+      textarea {
+        min-height: 268px;
+        padding: 15px;
+        resize: vertical;
+        line-height: 1.55;
+      }
+
+      textarea:focus,
+      select:focus {
+        border-color: #9188ff;
+        box-shadow: 0 0 0 4px rgba(91, 76, 240, 0.12);
+      }
+
+      select {
+        padding: 12px 14px;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .primary {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        min-height: 46px;
+        padding: 0 18px;
+        color: white;
+        border: 0;
+        border-radius: 13px;
+        background: linear-gradient(135deg, var(--brand), #7968f5);
+        box-shadow: 0 8px 20px rgba(91, 76, 240, 0.24);
+        cursor: pointer;
+        font-weight: 720;
+      }
+
+      .primary:hover {
+        background: linear-gradient(135deg, var(--brand-dark), #6a59e5);
+      }
+
+      .primary:disabled {
+        cursor: wait;
+        opacity: 0.7;
+      }
+
+      .secondary {
+        min-height: 42px;
+        padding: 0 14px;
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+        cursor: pointer;
+        font-weight: 650;
+      }
+
+      #status {
+        min-height: 22px;
+        margin: 14px 0 0;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      #status.error {
+        color: var(--danger);
+      }
+
+      #status.success {
+        color: var(--success);
+      }
+
+      .output {
+        min-height: 352px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #fbfbfd;
+        line-height: 1.65;
+        white-space: pre-wrap;
+      }
+
+      .output.placeholder {
+        display: grid;
+        place-items: center;
+        color: #98a2b3;
+        text-align: center;
+      }
+
+      footer {
+        margin-top: 26px;
+        color: var(--muted);
+        font-size: 0.82rem;
+        text-align: center;
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          width: min(100% - 24px, 1120px);
+          padding-top: 24px;
+        }
+
+        header {
+          margin-bottom: 22px;
+        }
+
+        .badge,
+        .profile span {
+          display: none;
+        }
+
+        .profile {
+          padding: 4px;
+          border-radius: 50%;
+        }
+
+        .profile-photo {
+          width: 38px;
+          height: 38px;
+        }
+
+        .hero {
+          margin-top: 26px;
+        }
+
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+
+        .card {
+          padding: 20px;
+        }
+
+        textarea {
+          min-height: 230px;
+        }
+      }
     </style>
   </head>
   <body>
     <main class="page">
-      <header><div class="brand"><span class="brand-mark" aria-hidden="true">R</span><span>Ringkas Materi</span></div><span class="badge">Berbasis AI · Pengantar Big Data</span></header>
-      <section class="hero"><h1>Materi panjang,<br />ringkasan yang jelas.</h1><p>Tempel materi kuliah, lalu minta AI membuat ringkasan, poin penting, dan daftar istilah agar belajar lebih efisien.</p></section>
+      <header>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">R</span>
+          <span>Ringkas Materi</span>
+        </div>
+        <div class="profile" aria-label="Profil ARIFKI NURKHOLIS">
+          <img
+            class="profile-photo"
+            src="/arifki.jpeg"
+            alt="Foto ARIFKI NURKHOLIS"
+          />
+          <span>ARIFKI NURKHOLIS</span>
+        </div>
+      </header>
+
+      <section class="hero">
+        <h1>Materi panjang,<br />ringkasan yang jelas.</h1>
+        <p>
+          Tempel materi kuliah, lalu minta AI membuat ringkasan, poin penting,
+          dan daftar istilah agar belajar lebih efisien.
+        </p>
+      </section>
+
       <section class="workspace" aria-label="Aplikasi peringkas materi">
         <article class="card">
-          <h2>Materi yang ingin diringkas</h2><p class="hint">Masukkan teks materi, catatan kuliah, atau artikel.</p>
-          <label for="material">Teks materi</label><textarea id="material" maxlength="8000" placeholder="Contoh: Big Data adalah kumpulan data berukuran sangat besar..."></textarea>
-          <label for="detail">Tingkat detail</label><select id="detail"><option value="singkat">Singkat — inti utama saja</option><option value="seimbang" selected>Seimbang — jelas dan cukup lengkap</option><option value="detail">Detail — lengkap dengan contoh</option></select>
-          <div class="actions"><button class="primary" id="summarize" type="button"><span aria-hidden="true">✦</span> Ringkas sekarang</button><button class="secondary" id="clear" type="button">Bersihkan</button></div>
+          <h2>Materi yang ingin diringkas</h2>
+          <p class="hint">Masukkan teks materi, catatan kuliah, atau artikel.</p>
+
+          <label for="material">Teks materi</label>
+          <textarea
+            id="material"
+            maxlength="8000"
+            placeholder="Contoh: Big Data adalah kumpulan data berukuran sangat besar..."
+          ></textarea>
+
+          <label for="detail">Tingkat detail</label>
+          <select id="detail">
+            <option value="singkat">Singkat â€” inti utama saja</option>
+            <option value="seimbang" selected>Seimbang â€” jelas dan cukup lengkap</option>
+            <option value="detail">Detail â€” lengkap dengan contoh</option>
+          </select>
+
+          <div class="actions">
+            <button class="primary" id="summarize" type="button">
+              <span aria-hidden="true">âœ¦</span>
+              Ringkas sekarang
+            </button>
+            <button class="secondary" id="clear" type="button">Bersihkan</button>
+          </div>
           <p id="status" role="status" aria-live="polite"></p>
         </article>
+
         <article class="card">
-          <h2>Hasil ringkasan</h2><p class="hint">Jawaban dibuat oleh model AI melalui OpenRouter.</p>
-          <div class="output placeholder" id="output">Ringkasan akan tampil di sini.</div>
-          <div class="actions"><button class="secondary" id="copy" type="button" disabled>Salin ringkasan</button></div>
+          <h2>Hasil ringkasan</h2>
+          <p class="hint">Jawaban dibuat oleh model AI melalui OpenRouter.</p>
+          <div class="output placeholder" id="output">
+            Ringkasan akan tampil di sini.
+          </div>
+          <div class="actions">
+            <button class="secondary" id="copy" type="button" disabled>
+              Salin ringkasan
+            </button>
+          </div>
         </article>
       </section>
-      <footer>Dibuat untuk UAS Pengantar Big Data · API key aman di server Vercel</footer>
+
+      <footer>
+        Dibuat untuk UAS Pengantar Big Data Â· API key aman di server Vercel
+      </footer>
     </main>
+
     <script>
       const material = document.querySelector("#material");
       const detail = document.querySelector("#detail");
@@ -69,22 +401,72 @@
       const copy = document.querySelector("#copy");
       const output = document.querySelector("#output");
       const status = document.querySelector("#status");
-      function setStatus(message, kind="") { status.textContent=message; status.className=kind; }
-      function setOutput(text) { output.classList.remove("placeholder"); output.textContent=text; copy.disabled=!text; }
+
+      function setStatus(message, kind = "") {
+        status.textContent = message;
+        status.className = kind;
+      }
+
+      function setOutput(text) {
+        output.classList.remove("placeholder");
+        output.textContent = text;
+        copy.disabled = !text;
+      }
+
       summarize.addEventListener("click", async () => {
-        const text=material.value.trim();
-        if(!text){ setStatus("Masukkan materi terlebih dahulu.","error"); material.focus(); return; }
-        summarize.disabled=true; summarize.textContent="Merangkum..."; setStatus("AI sedang membaca materi...");
+        const text = material.value.trim();
+        if (!text) {
+          setStatus("Masukkan materi terlebih dahulu.", "error");
+          material.focus();
+          return;
+        }
+
+        summarize.disabled = true;
+        summarize.textContent = "Merangkum...";
+        setStatus("AI sedang membaca materi...");
+
         try {
-          const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({material:text,detail:detail.value})});
-          const data=await response.json();
-          if(!response.ok) throw new Error(data.error||"Terjadi kesalahan.");
-          setOutput(data.answer); setStatus("Ringkasan berhasil dibuat.","success");
-        } catch(error) { setOutput(""); setStatus(error.message||"Tidak dapat menghubungi AI.","error"); }
-        finally { summarize.disabled=false; summarize.innerHTML='<span aria-hidden="true">✦</span> Ringkas sekarang'; }
+          const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ material: text, detail: detail.value }),
+          });
+          const data = await response.json();
+
+          if (!response.ok) {
+            throw new Error(data.error || "Terjadi kesalahan.");
+          }
+
+          setOutput(data.answer);
+          setStatus("Ringkasan berhasil dibuat.", "success");
+        } catch (error) {
+          setOutput("");
+          setStatus(error.message || "Tidak dapat menghubungi AI.", "error");
+        } finally {
+          summarize.disabled = false;
+          summarize.innerHTML =
+            '<span aria-hidden="true">âœ¦</span> Ringkas sekarang';
+        }
       });
-      clear.addEventListener("click",()=>{ material.value=""; detail.value="seimbang"; output.textContent="Ringkasan akan tampil di sini."; output.classList.add("placeholder"); copy.disabled=true; setStatus(""); material.focus(); });
-      copy.addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText(output.textContent); setStatus("Ringkasan disalin ke clipboard.","success"); } catch{ setStatus("Clipboard tidak tersedia pada browser ini.","error"); } });
+
+      clear.addEventListener("click", () => {
+        material.value = "";
+        detail.value = "seimbang";
+        output.textContent = "Ringkasan akan tampil di sini.";
+        output.classList.add("placeholder");
+        copy.disabled = true;
+        setStatus("");
+        material.focus();
+      });
+
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(output.textContent);
+          setStatus("Ringkasan disalin ke clipboard.", "success");
+        } catch {
+          setStatus("Clipboard tidak tersedia pada browser ini.", "error");
+        }
+      });
     </script>
   </body>
 </html>
